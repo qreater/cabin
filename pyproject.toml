@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cabin"
+version = "0.1.0"
+description = "Spoken, chord-led announcements for Claude Code on Windows. Local TTS, zero API calls."
+license = "MIT"
+requires-python = ">=3.11"
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+]
+dependencies = [
+    "kokoro-onnx",
+    "soundfile",
+    "numpy",
+    "pedalboard",
+    "pycaw",
+    "comtypes",
+    "psutil",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+cabin = "cabin.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cabin"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Standard pyflakes/pycodestyle families. The broad except clauses are deliberate:
+# hook and hotkey entry points must never raise into Claude Code.
+select = ["E", "F", "W"]
+ignore = ["E501"]  # chime DSP lines are kept verbatim from sound.py
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

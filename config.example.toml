@@ -1,0 +1,39 @@
+# cabin configuration. Copy to %APPDATA%\cabin\config.toml (or point CABIN_CONFIG at it).
+# Every key is optional. Missing or invalid values fall back to the defaults shown here.
+# Run `cabin config` to see the effective values.
+
+[paths]
+# Where the voice model, cached chimes, last announcement and log live.
+# Default: %LOCALAPPDATA%\cabin
+# data_dir = "D:/cabin-data"
+
+[voice]
+# Kokoro model and voice files. Default: <data_dir>\models\ (fetch with `cabin download-models`).
+# model  = "D:/cabin-data/models/kokoro-v1.0.int8.onnx"
+# voices = "D:/cabin-data/models/voices-v1.0.bin"
+name = "af_heart"      # Kokoro voice id
+speed = 1.05           # 1.0 is normal pace
+threads = 2            # CPU threads for the model; keeps bursts small
+volume = 1.0           # master level for the whole announcement
+
+[user]
+name = "Alex"          # when a line opens with this name, it is said on its own, then a short pause
+# name_phonemes = "ˈælɛks"   # optional: exact phonemes for the name (overrides auto-pronunciation)
+
+[pronunciations]
+# Phoneme fixes applied to every spoken line: "phonemes the model gets wrong" = "phonemes to use".
+# "ˈɛksəmpəl" = "ɪɡzˈæmpəl"
+
+[chimes]
+# One of: welcome, glass, nightdrive, majestic, majestic_rise
+done = "majestic"             # a reply finished
+permission = "majestic_rise"  # Claude needs your approval (rising = attention)
+idle = "nightdrive"           # Claude has been waiting on you
+
+[behavior]
+# If any of these executables is producing sound, cabin plays the chord only (no voice).
+media_apps = ["spotify.exe"]
+# Only announce while this executable is running. Empty = always announce.
+require_process = ""
+# Longest spoken line, in characters.
+max_chars = 240
